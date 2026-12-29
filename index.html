@@ -3,283 +3,187 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mauli Computers | Sales &amp; Service - Jalna</title>
+  <title>Mauli Computers — Jalna | Product Catalog</title>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-    body { background-color: #f4f6f9; color: #222; line-height: 1.5; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: #f3f4f6; color: #1f2937; min-height: 100vh; display: flex; flex-direction: column; }
 
+    /* Header */
     header {
-      background: #ffffff;
-      border-bottom: 4px solid #d32f2f;
-      padding: 16px 20px;
+      background: #1e3a8a;
+      color: #ffffff;
       text-align: center;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      padding: 22px 16px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
     }
-    .brand-title { font-size: 2rem; font-weight: 800; color: #d32f2f; letter-spacing: 1px; }
-    .brand-sub { font-size: 1.1rem; font-weight: 700; color: #111; margin-bottom: 6px; }
-    .badge { display: inline-block; background: #111; color: #fff; padding: 4px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; margin-bottom: 10px; }
-    .contact-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px; font-size: 0.95rem; font-weight: 600; }
-    .contact-bar a { text-decoration: none; color: #fff; background: #1b5e20; padding: 6px 14px; border-radius: 6px; }
-    .address-text { margin-top: 10px; font-size: 0.88rem; color: #444; }
+    header h1 { font-size: 1.8rem; margin-bottom: 4px; letter-spacing: 0.5px; }
+    header p { font-size: 0.95rem; opacity: 0.9; }
 
-    .hero-card { max-width: 1100px; margin: 20px auto; padding: 0 15px; }
-    .hero-card img { width: 100%; border-radius: 12px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12); display: block; }
+    /* Main Container */
+    main {
+      flex: 1;
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 15px;
+    }
 
-    .section-title { text-align: center; font-size: 1.6rem; font-weight: 700; margin: 28px 0 16px; color: #111; }
-    .section-title span { border-bottom: 3px solid #d32f2f; padding-bottom: 4px; }
+    #status-msg {
+      text-align: center;
+      color: #6b7280;
+      font-size: 1.05rem;
+      padding: 40px 10px;
+    }
 
-    .filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; padding: 0 15px; }
-    .filter-btn { padding: 8px 18px; border: 2px solid #d32f2f; background: #fff; color: #d32f2f; border-radius: 25px; font-weight: 600; cursor: pointer; }
-    .filter-btn.active, .filter-btn:hover { background: #d32f2f; color: #fff; }
-
+    /* Product Grid */
     .product-grid {
-      max-width: 1150px;
-      margin: 0 auto 40px;
-      padding: 0 15px;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 18px;
     }
+
     .card {
-      background: #fff;
+      background: #ffffff;
       border-radius: 12px;
       overflow: hidden;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
       display: flex;
       flex-direction: column;
       transition: transform 0.2s ease;
     }
-    .card:hover { transform: translateY(-4px); }
+    .card:hover { transform: translateY(-3px); }
+
     .card img {
       width: 100%;
-      height: 230px;
+      height: 220px;
       object-fit: cover;
-      background: #f9f9f9;
-      border-bottom: 1px solid #eee;
-      cursor: pointer;
+      background: #f9fafb;
+      border-bottom: 1px solid #e5e7eb;
     }
-    .card-body { padding: 14px; display: flex; flex-direction: column; flex-grow: 1; }
-    .card-category { font-size: 0.72rem; text-transform: uppercase; font-weight: 700; color: #d32f2f; margin-bottom: 4px; }
-    .card-title { font-size: 1rem; font-weight: 700; color: #111; margin-bottom: 6px; }
-    .card-desc { font-size: 0.84rem; color: #555; margin-bottom: 12px; flex-grow: 1; }
-    .wa-btn {
-      display: block;
+
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
       text-align: center;
-      background: #25d366;
-      color: #fff;
-      text-decoration: none;
-      padding: 9px;
-      border-radius: 8px;
+    }
+    .card-title {
+      font-size: 1.05rem;
       font-weight: 700;
-      font-size: 0.88rem;
+      color: #111827;
+      margin-bottom: 6px;
+    }
+    .card-price {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #1e3a8a;
+      margin-bottom: 12px;
+    }
+
+    .wa-btn {
+      margin-top: auto;
+      display: inline-block;
+      background: #25d366;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
     }
     .wa-btn:hover { background: #1ebe57; }
 
-    .info-box {
-      max-width: 1120px;
-      margin: 0 auto 30px;
-      padding: 20px;
-      background: #fff;
-      border-radius: 12px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    /* Footer */
+    footer {
+      background: #1e3a8a;
+      color: #ffffff;
       text-align: center;
+      padding: 22px 15px;
+      margin-top: 30px;
     }
-    .tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
-    .tag { background: #f1f3f5; border: 1px solid #ddd; padding: 6px 14px; border-radius: 6px; font-size: 0.88rem; font-weight: 600; }
-
-    footer { background: #111; color: #ddd; text-align: center; padding: 20px 15px; font-size: 0.9rem; }
-    footer strong { color: #fff; }
-
-    .modal {
-      display: none;
-      position: fixed;
-      z-index: 1000;
-      left: 0;
-      top: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0, 0, 0, 0.88);
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-    }
-    .modal img { max-width: 100%; max-height: 90vh; border-radius: 8px; }
+    footer h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    footer p { font-size: 0.92rem; line-height: 1.6; opacity: 0.95; }
+    footer .phone { margin-top: 8px; font-weight: 600; }
   </style>
 </head>
 <body>
 
-  <!-- Header -->
   <header>
-    <div class="brand-title">MAULI COMPUTERS</div>
-    <div class="brand-sub">Sales &amp; Service</div>
-    <div class="badge">Nivrutti Rede | Pro. Dnyaneshwar Rede</div>
-    <div class="contact-bar">
-      <a href="tel:7798778645">📞 7798778645</a>
-      <a href="tel:8888574991">📞 8888574991</a>
-    </div>
-    <div class="address-text">
-      📍 In Front of AP Patel Petrolium, Mundada Tower, Shop No.3, Mastgad, Station Road, Jalna - 431203
-    </div>
+    <h1>Mauli Computers</h1>
+    <p>Jalna — Product Catalog</p>
   </header>
 
-  <!-- Banner Card -->
-  <div class="hero-card">
-    <img src="1000002882.jpg" alt="Mauli Computers Banner" onclick="openModal(this.src)" />
-  </div>
-
-  <!-- Products -->
-  <h2 class="section-title"><span>Our Products</span></h2>
-
-  <div class="filters">
-    <button class="filter-btn active" onclick="filterProducts('all', this)">All Products</button>
-    <button class="filter-btn" onclick="filterProducts('solar', this)">Solar Cameras</button>
-    <button class="filter-btn" onclick="filterProducts('cctv', this)">4G &amp; WiFi Cameras</button>
-    <button class="filter-btn" onclick="filterProducts('projector', this)">Projector</button>
-  </div>
-
-  <div class="product-grid" id="productGrid"></div>
-
-  <!-- Services & Brands -->
-  <div class="info-box">
-    <h3>Our Services</h3>
-    <div class="tags">
-      <span class="tag">Desktop &amp; Laptop</span>
-      <span class="tag">Printers</span>
-      <span class="tag">Toner Refilling</span>
-      <span class="tag">Printer Repairing</span>
-      <span class="tag">Accessories</span>
-      <span class="tag">Networking</span>
-      <span class="tag">CCTV &amp; Security</span>
-    </div>
-
-    <h3 style="margin-top: 22px;">Brands We Deal In</h3>
-    <div class="tags">
-      <span class="tag">ASUS</span><span class="tag">MSI</span><span class="tag">GIGABYTE</span>
-      <span class="tag">HP</span><span class="tag">DELL</span><span class="tag">Lenovo</span>
-      <span class="tag">Zebion</span><span class="tag">Fingers</span><span class="tag">Zebronics</span>
-      <span class="tag">Canon</span><span class="tag">Epson</span>
-    </div>
-  </div>
+  <main>
+    <div id="status-msg">Products load ho rahe hain...</div>
+    <div class="product-grid" id="productGrid"></div>
+  </main>
 
   <footer>
-    <p><strong>Mauli Computers</strong> — Sales &amp; Service</p>
-    <p>In Front of AP Patel Petrolium, Mundada Tower, Shop No.3, Mastgad, Station Road, Jalna - 431203</p>
-    <p style="margin-top: 6px;">📞 7798778645 | 8888574991</p>
+    <h3>Mauli Computers</h3>
+    <p>
+      Front of AP Patel Petrolium, Mundada Tower, Shop No. 3,<br>
+      Mastgad, Station Road, Jalna - 431203
+    </p>
+    <p class="phone">Contact: +91 88885 74991</p>
   </footer>
 
-  <!-- Fullscreen Image Popup -->
-  <div class="modal" id="imgModal" onclick="this.style.display='none'">
-    <img id="modalImg" src="" alt="Product Preview" />
-  </div>
+  <!-- Firebase Realtime Database Script -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-  <script>
-    const products = [
-      {
-        img: "1000002873.jpg",
-        cat: "solar",
-        label: "4G Solar Camera",
-        title: "G30 - 4MP Triple Cam with Solar Panel & Flood Light",
-        desc: "AOV technology, 4G Network SIM, H.265 Support, Colour Night Vision, Two Way Talk, Motion Detection, IP66 Weatherproof & TF Card Support."
-      },
-      {
-        img: "1000002879.jpg",
-        cat: "solar",
-        label: "Solar Security Camera",
-        title: "Dual Lens Solar PTZ Camera with Red Siren",
-        desc: "External Solar Panel, Dual Antenna, High-Power LED Night Lights, Loud Built-in Red Siren & 360° PTZ Monitoring."
-      },
-      {
-        img: "1000002792.jpg",
-        cat: "solar",
-        label: "Solar Security Camera",
-        title: "Multi-Lens Solar PTZ Camera with Siren",
-        desc: "Integrated Solar Panel, Wide Multi-Camera Coverage, High-Intensity Night LEDs & Built-in Red Alarm Siren."
-      },
-      {
-        img: "1000002825.jpg",
-        cat: "cctv",
-        label: "4G PTZ Camera",
-        title: "K 007 DL PTZ - 1080MP Dual Lens 4G Camera",
-        desc: "4G SIM Support, Dual Lens outdoor security camera, Night Vision LEDs, V380 Pro App support."
-      },
-      {
-        img: "1000002810.jpg",
-        cat: "cctv",
-        label: "4G PTZ Camera",
-        title: "KTG-Cam 4G PTZ Camera (V380 Pro)",
-        desc: "4G SIM based outdoor camera, Full HD Video, Audio, PTZ Rotation, Motion Detection & Waterproof design."
-      },
-      {
-        img: "1000002849.jpg",
-        cat: "cctv",
-        label: "Smart Net Camera",
-        title: "KT-01 Mini PTZ Smart Net Camera (V380 Pro)",
-        desc: "HD Video, Two Way Audio, Motion Detection, Remote Viewing, IP66 Waterproof, Night Vision, Cloud & TF Card Support."
-      },
-      {
-        img: "1000002834.jpg",
-        cat: "cctv",
-        label: "WiFi Plug Camera",
-        title: "Socket-Camera (V380 Application)",
-        desc: "Direct plug-in socket smart camera, easy installation, Night Vision & mobile app live viewing."
-      },
-      {
-        img: "1000002846.jpg",
-        cat: "cctv",
-        label: "WiFi Indoor Camera",
-        title: "1080P WiFi IP Camera (360° Pan-Tilt)",
-        desc: "Ideal for Home, Store & Office. PTZ Control, Night Vision, Motion Detection, Two-way Audio & Voice Alarm."
-      },
-      {
-        img: "1000002855.jpg",
-        cat: "projector",
-        label: "Smart Projector",
-        title: "Xnano 4K Ultra HD Smart Projector",
-        desc: "600 ANSI Lumens, Dual WiFi 6 (2.4G + 5G), Bluetooth 5.0, Auto Focus, Auto Keystone, Hi-Fi Stereo Speaker & up to 200\" Big Screen."
-      }
-    ];
+    const firebaseConfig = {
+      databaseURL: "https://maulicomputers-4fa66-default-rtdb.firebaseio.com/"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const productsRef = ref(db, "products");
 
     const grid = document.getElementById("productGrid");
+    const statusMsg = document.getElementById("status-msg");
+    const whatsappNumber = "918888574991";
 
-    function renderProducts(filter = "all") {
+    onValue(productsRef, (snapshot) => {
       grid.innerHTML = "";
-      products.forEach(p => {
-        if (filter !== "all" && p.cat !== filter) return;
-        const msg = encodeURIComponent(`Hello Mauli Computers, I want to enquire about ${p.title}`);
+      const data = snapshot.val();
+
+      if (!data) {
+        statusMsg.style.display = "block";
+        statusMsg.textContent = "Abhi koi product upload nahi hua hai.";
+        return;
+      }
+
+      statusMsg.style.display = "none";
+
+      Object.keys(data).forEach((key) => {
+        const p = data[key];
+        const name = p.name || "Product";
+        const price = p.price ? `<div class="card-price">${p.price}</div>` : "";
+        const imgUrl = p.imageUrl || p.image || "";
+        const msg = encodeURIComponent(`Hello Mauli Computers, mujhe "${name}" ke baare mein jankari chahiye.`);
+
         const card = document.createElement("div");
         card.className = "card";
         card.innerHTML = `
-          <img src="${p.img}" alt="${p.title}" onclick="openModal('${p.img}')" loading="lazy" />
+          <img src="${imgUrl}" alt="${name}" loading="lazy">
           <div class="card-body">
-            <div class="card-category">${p.label}</div>
-            <div class="card-title">${p.title}</div>
-            <div class="card-desc">${p.desc}</div>
-            <a class="wa-btn" href="https://wa.me/918888574991?text=${msg}" target="_blank">Enquire on WhatsApp</a>
+            <div class="card-title">${name}</div>
+            ${price}
+            <a class="wa-btn" href="https://wa.me/${whatsappNumber}?text=${msg}" target="_blank">
+              WhatsApp par Order karein
+            </a>
           </div>
         `;
         grid.appendChild(card);
       });
-    }
-
-    function filterProducts(category, btn) {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      renderProducts(category);
-    }
-
-    function openModal(src) {
-      document.getElementById('modalImg').src = src;
-      document.getElementById('imgModal').style.display = 'flex';
-    }
-
-    renderProducts();
+    }, (error) => {
+      statusMsg.style.display = "block";
+      statusMsg.textContent = "Products load karne mein dikkat aayi. Kripya page refresh karein.";
+      console.error(error);
+    });
   </script>
-  <footer style="text-align: center; padding: 20px 15px; background: #1e3a8a; color: #ffffff; margin-top: 30px; font-family: sans-serif;">
-  <h3 style="margin: 0 0 8px 0;">Mauli-Computers</h3>
-  <p style="margin: 0; font-size: 14px; line-height: 1.5;">
-    Front of AP Patel Petrolium, Mundada Tower, Shop No. 3,<br>
-    Mastgad, Station Road, Jalna - 431203
-  </p>
-</footer>
+
 </body>
 </html>
